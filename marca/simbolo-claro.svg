@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="luz" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1AF34" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#F1AF34" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- luz en el piso (sale por la parte abierta) -->
+  <path d="M50 102H87L106 118H36Z" fill="url(#luz)"/>
+  <!-- marco + luz dentro de la puerta -->
+  <path d="M30 98V42a30 30 0 0 1 60 0v56Z" fill="#0A2543"/>
+  <path d="M35 98V42a25 25 0 0 1 50 0v56Z" fill="#F1AF34"/>
+  <!-- hoja de la puerta abierta -->
+  <path d="M35 94.5V42a25 25 0 0 1 16-23.3V87.5Z" fill="#13305C"/>
+  <circle cx="45" cy="60" r="2.6" fill="#F1AF34"/>
+  <!-- umbral -->
+  <path d="M21 98.5h78" stroke="#0A2543" stroke-width="5" stroke-linecap="round"/>
+</svg>
