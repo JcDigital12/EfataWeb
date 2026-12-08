@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¡Gracias! · EfataWeb</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .thanks { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 3rem 1.25rem; }
+    .thanks h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); }
+    .thanks p { color: var(--light-muted); max-width: 30rem; margin: 0 auto 2rem; font-weight: 300; }
+    .thanks .brand { margin-bottom: 2.5rem; }
+    .thanks .btns { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+  </style>
+</head>
+<body>
+  <main class="hero thanks">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div style="position:relative">
+      <a href="/" class="brand">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M8 36V17a12 12 0 0 1 24 0v19" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M20 8v28" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+          <path d="M4 36h32" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Efata<em>Web</em></span>
+      </a>
+      <p class="eyebrow">Solicitud recibida</p>
+      <h1>¡Gracias! <em>La puerta ya se abrió.</em></h1>
+      <p>Recibí tu información y te voy a contactar muy pronto por WhatsApp o email con tu cotización gratis.</p>
+      <div class="btns">
+        <a href="/" class="btn btn--gold">Volver al inicio</a>
+        <a href="https://wa.me/17872479935" class="btn btn--ghost" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
