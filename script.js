@@ -122,8 +122,8 @@
   }
 
   /* ---------- Otros efectos al bajar ---------- */
-  var progress = $('#progress'), marquee = $('#marquee'), browser = $('#browser'), phone = $('#phone');
-  var showcase = $('#showcase'), steps = document.querySelectorAll('.step'), stepsBox = $('#steps'), stepsLine = $('#stepsLine');
+  var progress = $('#progress'), marquee = $('#marquee');
+  var works = document.querySelectorAll('.work'), steps = document.querySelectorAll('.step'), stepsBox = $('#steps'), stepsLine = $('#stepsLine');
   var lastY = window.scrollY;
 
   function update() {
@@ -160,17 +160,16 @@
       marquee.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
     }
 
-    // Portafolio: la pantalla se endereza y el celular sube
-    var sr = showcase.getBoundingClientRect();
-    if (sr.bottom > 0 && sr.top < vh) {
-      var q = clamp((vh - sr.top) / (vh * 0.75));
+    // Portafolio: las tarjetas se enderezan en 3D, una detrás de otra
+    works.forEach(function (w, i) {
+      var r = w.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var stagger = vw > 760 ? i * 0.12 : 0;
+      var q = clamp((vh - r.top) / (vh * 0.6) - stagger);
       var e = 1 - Math.pow(1 - q, 3);
-      browser.style.transform = 'rotateX(' + ((1 - e) * 28).toFixed(2) + 'deg) scale(' + (0.86 + e * 0.14).toFixed(3) + ')';
-      browser.style.opacity = 0.3 + e * 0.7;
-      var drift = (sr.top + sr.height / 2 - vh / 2) * -0.06;
-      phone.style.transform = 'translateY(' + ((1 - e) * 140 + drift).toFixed(1) + 'px) rotate(' + ((1 - e) * 10).toFixed(2) + 'deg)';
-      phone.style.opacity = e;
-    }
+      w.style.transform = 'rotateX(' + ((1 - e) * 30).toFixed(2) + 'deg) translateY(' + ((1 - e) * 60).toFixed(1) + 'px) scale(' + (0.9 + e * 0.1).toFixed(3) + ')';
+      w.style.opacity = (0.2 + e * 0.8).toFixed(3);
+    });
 
     // Proceso: la línea se dibuja y se encienden los pasos
     var br = stepsBox.getBoundingClientRect();

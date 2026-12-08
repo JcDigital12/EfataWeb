@@ -49,3 +49,9 @@ la página se muestra quieta, con la puerta ya abierta.
 ## Logo y colores
 Los archivos del logo están en la carpeta `marca`.
 Azul marino `#0A2543` · Dorado `#F1AF34` · Azul noche `#13305C` · Dorado oscuro para fondo blanco `#A7730A`.
+
+## Añadir un trabajo nuevo al portafolio
+En `index.html` busca `ESPACIO 2` (o `ESPACIO 3`). Ahí hay una tarjeta de "Próximamente".
+1. Copia la tarjeta completa de La Patrona (desde `<article class="work">` hasta su `</article>`).
+2. Borra la tarjeta de "Próximamente" (desde `<article class="work work--open">` hasta su `</article>`) y pega la copia en su lugar.
+3. Cambia el nombre del negocio, el enlace (aparece 3 veces), el tipo de negocio y las 4 líneas de lo que tiene.

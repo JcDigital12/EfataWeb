@@ -178,7 +178,9 @@
       </div>
     </section>
 
-    <!-- ===================== PORTAFOLIO ===================== -->
+    <!-- ===================== PORTAFOLIO =====================
+         Tres tarjetas. Para añadir un trabajo nuevo, cambia uno de los
+         espacios de "Próximamente" por una copia de la tarjeta de La Patrona. -->
     <section class="section section--navy" id="portafolio">
       <div class="container">
         <header class="section__head reveal">
@@ -186,51 +188,71 @@
           <h2>Trabajo <em>real</em> para negocios reales</h2>
         </header>
 
-        <article class="project">
-          <div class="project__preview" id="showcase">
-            <div class="browser" id="browser">
-              <div class="browser__bar">
-                <span></span><span></span><span></span>
-                <p>lapatronafoodservice.netlify.app</p>
-              </div>
+        <div class="works" id="works">
+          <!-- TRABAJO 1: La Patrona -->
+          <article class="work">
+            <div class="work__screen">
+              <div class="browser__bar"><span></span><span></span><span></span><p>lapatronafoodservice.netlify.app</p></div>
               <div class="screen" data-w="1440" data-h="945">
                 <div class="screen__fallback"><strong>La Patrona</strong><small>Food Service</small></div>
-                <!-- Vista en vivo de la página. Para usar una foto en su lugar, cambia el iframe por:
-                     <img src="img/la-patrona.jpg" alt="Página de La Patrona Food Service"> -->
-                <iframe src="https://lapatronafoodservice.netlify.app/" title="Vista de La Patrona en computadora" loading="lazy" tabindex="-1" scrolling="no"></iframe>
+                <!-- Vista en vivo. Para usar una foto: <img src="img/la-patrona.jpg" alt="Página de La Patrona"> -->
+                <iframe src="https://lapatronafoodservice.netlify.app/" title="Vista de la página de La Patrona Food Service" loading="lazy" tabindex="-1" scrolling="no"></iframe>
               </div>
             </div>
+            <div class="work__body">
+              <p class="work__tag">Servicio de comida · Puerto Rico</p>
+              <h3>La Patrona Food Service</h3>
+              <ul class="features">
+                <li><strong>Bilingüe</strong> español e inglés</li>
+                <li><strong>Cotizaciones</strong> con email de diseño</li>
+                <li><strong>Galería</strong> con visor de fotos</li>
+                <li><strong>Testimonios</strong> y videos con música</li>
+              </ul>
+              <a href="https://lapatronafoodservice.netlify.app/" class="btn btn--gold btn--sm" target="_blank" rel="noopener">
+                Visitar la página
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+          </article>
 
-            <div class="phone" id="phone">
-              <div class="phone__notch"></div>
-              <div class="screen" data-w="390" data-h="844">
-                <div class="screen__fallback"><strong>La Patrona</strong></div>
-                <iframe src="https://lapatronafoodservice.netlify.app/" title="Vista de La Patrona en celular" loading="lazy" tabindex="-1" scrolling="no"></iframe>
+          <!-- ESPACIO 2: cuando tengas un trabajo nuevo, copia la tarjeta de La Patrona
+               de arriba, pégala aquí en lugar de esta, y cambia el nombre, el enlace y los textos. -->
+          <article class="work work--open">
+            <div class="work__screen">
+              <div class="browser__bar"><span></span><span></span><span></span><p>tunegocio.com</p></div>
+              <div class="screen work__soon">
+                <div class="work__door"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 98V42a30 30 0 0 1 60 0v56Z" fill="#F1AF34"/><path d="M35 94.5V42a25 25 0 0 1 16-23.3V87.5Z" fill="#13305C"/><circle cx="45" cy="60" r="2.6" fill="#F1AF34"/><path d="M21 98.5h78" stroke="#F1AF34" stroke-width="6" stroke-linecap="round"/></svg></div>
+                <strong>Tu negocio aquí</strong>
               </div>
             </div>
-          </div>
+            <div class="work__body">
+              <p class="work__tag">Próximamente</p>
+              <h3>Este espacio es para tu negocio</h3>
+              <p>¿Quieres que tu página sea la próxima en este portafolio? Te preparo una cotización gratis.</p>
+              <a href="#contacto" class="btn btn--ghost btn--sm">Cotiza gratis</a>
+            </div>
+          </article>
 
-          <div class="project__info reveal">
-            <p class="project__tag">Servicio de comida · Puerto Rico</p>
-            <h3>La Patrona Food Service</h3>
-            <p>
-              Una página completa para un negocio de comida: elegante, bilingüe y hecha
-              para recibir pedidos y cotizaciones directamente.
-            </p>
-            <ul class="features">
-              <li><strong>Bilingüe</strong> español e inglés con un solo toque</li>
-              <li><strong>Formulario de cotización</strong> que envía un email con diseño</li>
-              <li><strong>Galería</strong> con visor de fotos a pantalla completa</li>
-              <li><strong>Testimonios</strong> de clientes satisfechos</li>
-              <li><strong>Videos promocionales</strong> con música, hechos con Higgsfield</li>
-            </ul>
-            <a href="https://lapatronafoodservice.netlify.app/" class="btn btn--gold" target="_blank" rel="noopener">
-              Visitar la página
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-        </article>
+          <!-- ESPACIO 3: cuando tengas un trabajo nuevo, copia la tarjeta de La Patrona
+               de arriba, pégala aquí en lugar de esta, y cambia el nombre, el enlace y los textos. -->
+          <article class="work work--open">
+            <div class="work__screen">
+              <div class="browser__bar"><span></span><span></span><span></span><p>tunegocio.com</p></div>
+              <div class="screen work__soon">
+                <div class="work__door"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 98V42a30 30 0 0 1 60 0v56Z" fill="#F1AF34"/><path d="M35 94.5V42a25 25 0 0 1 16-23.3V87.5Z" fill="#13305C"/><circle cx="45" cy="60" r="2.6" fill="#F1AF34"/><path d="M21 98.5h78" stroke="#F1AF34" stroke-width="6" stroke-linecap="round"/></svg></div>
+                <strong>Tu negocio aquí</strong>
+              </div>
+            </div>
+            <div class="work__body">
+              <p class="work__tag">Próximamente</p>
+              <h3>Este espacio es para tu negocio</h3>
+              <p>¿Quieres que tu página sea la próxima en este portafolio? Te preparo una cotización gratis.</p>
+              <a href="#contacto" class="btn btn--ghost btn--sm">Cotiza gratis</a>
+            </div>
+          </article>
+        </div>
 
+        <p class="works__swipe" aria-hidden="true">Desliza para ver más →</p>
         <p class="portfolio__next reveal">¿El próximo negocio en este portafolio? <a href="#contacto">Puede ser el tuyo.</a></p>
       </div>
     </section>
