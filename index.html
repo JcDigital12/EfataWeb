@@ -2,37 +2,42 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>EfataWeb · Páginas web profesionales para negocios en Puerto Rico</title>
-  <meta name="description" content="EfataWeb diseña páginas web profesionales, videos promocionales para Reels y TikTok, y mantenimiento mensual para negocios pequeños en Puerto Rico." />
-  <meta name="theme-color" content="#0b0d12" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Efatá Web · Páginas web profesionales para negocios en Puerto Rico</title>
+  <meta name="description" content="Efatá Web: abrimos las puertas de tu negocio. Páginas web profesionales, videos para Reels y TikTok, y mantenimiento mensual para negocios en Puerto Rico." />
+  <meta name="theme-color" content="#0A2543" />
   <link rel="canonical" href="https://efataweb.com/" />
 
   <!-- Cómo se ve el enlace cuando lo compartes por WhatsApp, Facebook, etc. -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="EfataWeb · Le abrimos la puerta a tu negocio" />
+  <meta property="og:title" content="Efatá Web · Abrimos las puertas de tu negocio" />
   <meta property="og:description" content="Páginas web profesionales, videos para Reels y TikTok, y mantenimiento mensual en Puerto Rico." />
   <meta property="og:url" content="https://efataweb.com/" />
+  <meta property="og:image" content="https://efataweb.com/marca/logo-oscuro.png" />
   <meta property="og:locale" content="es_PR" />
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
+  <!-- Barra dorada que muestra cuánto has bajado -->
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
   <!-- ===================== MENÚ ===================== -->
-  <header class="nav" id="top">
+  <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="#top" class="brand" aria-label="EfataWeb, inicio">
-        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M8 36V17a12 12 0 0 1 24 0v19" fill="none" stroke="currentColor" stroke-width="2.4"/>
-          <path d="M20 8v28" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
-          <path d="M4 36h32" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <a href="#inicio" class="brand" aria-label="Efatá Web, inicio">
+        <svg class="brand__mark" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M30 98V42a30 30 0 0 1 60 0v56Z" fill="#F1AF34"/>
+          <path d="M35 94.5V42a25 25 0 0 1 16-23.3V87.5Z" fill="#13305C"/>
+          <circle cx="45" cy="60" r="2.6" fill="#F1AF34"/>
+          <path d="M21 98.5h78" stroke="#F1AF34" stroke-width="6" stroke-linecap="round"/>
         </svg>
-        <span>Efata<em>Web</em></span>
+        <span>Efatá <em>Web</em></span>
       </a>
 
       <nav class="nav__links" id="menu" aria-label="Menú principal">
@@ -50,71 +55,90 @@
   </header>
 
   <main>
-    <!-- ===================== PORTADA ===================== -->
-    <section class="hero">
-      <div class="hero__glow" aria-hidden="true"></div>
-      <div class="container hero__grid">
-        <div class="hero__text">
-          <p class="eyebrow reveal">Diseño web · Puerto Rico</p>
-          <h1 class="reveal">Le abrimos la puerta <em>a tu negocio.</em></h1>
-          <p class="hero__lead reveal">
-            Páginas web profesionales, elegantes y rápidas para negocios pequeños en Puerto Rico.
-            Que tus clientes te encuentren, confíen en ti y te escriban.
-          </p>
-          <div class="hero__cta reveal">
-            <a href="#contacto" class="btn btn--gold">Cotiza tu página gratis</a>
-            <a href="#portafolio" class="btn btn--ghost">Ver mi trabajo</a>
+    <!-- ===================== PORTADA: LA PUERTA =====================
+         Al bajar, la puerta se abre del todo y entras por la luz. -->
+    <section class="hero" id="inicio">
+      <div class="hero__stage">
+        <div class="hero__spot" aria-hidden="true"></div>
+        <div class="hero__arch hero__arch--l" aria-hidden="true"></div>
+        <div class="hero__arch hero__arch--r" aria-hidden="true"></div>
+
+        <div class="container hero__grid">
+          <div class="hero__text" id="heroText">
+            <p class="eyebrow load-in" style="--d:.1s">Efatá Web · Puerto Rico</p>
+            <h1 class="load-in" style="--d:.25s">Abrimos las puertas de <em>tu negocio.</em></h1>
+            <p class="hero__lead load-in" style="--d:.4s">
+              Páginas web profesionales, modernas y rápidas para negocios en Puerto Rico.
+              Que tus clientes te encuentren, confíen en ti y te escriban.
+            </p>
+            <div class="hero__cta load-in" style="--d:.55s">
+              <a href="#contacto" class="btn btn--gold magnetic">Cotiza <span class="hide-sm">tu página&nbsp;</span>gratis</a>
+              <a href="#portafolio" class="btn btn--ghost">Ver mi trabajo</a>
+            </div>
           </div>
-          <ul class="hero__trust reveal">
-            <li>Se ve perfecta en celular, iPad y computadora</li>
-            <li>Atención directa, en español</li>
-          </ul>
+
+          <div class="hero__doorwrap" id="doorWrap">
+            <div class="door" id="door" aria-hidden="true">
+              <div class="door__frame">
+                <div class="door__light"></div>
+                <div class="door__rays"></div>
+                <div class="door__leaf" id="doorLeaf"><span class="door__knob"></span></div>
+              </div>
+              <div class="door__sill"></div>
+              <div class="door__floor" id="doorFloor"></div>
+            </div>
+          </div>
         </div>
 
-        <!-- Puerta que se abre: la idea de "¡Efatá!" -->
-        <div class="door reveal" aria-hidden="true">
-          <div class="door__frame">
-            <div class="door__light"></div>
-            <div class="door__panel door__panel--left"></div>
-            <div class="door__panel door__panel--right"></div>
-          </div>
-          <p class="door__caption">“Efatá” — ¡Ábrete!</p>
-        </div>
+        <a href="#significado" class="hero__hint" id="heroHint">
+          <span class="hero__mouse" aria-hidden="true"></span>
+          Desliza para abrir la puerta
+        </a>
+        <div class="hero__flash" id="heroFlash" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- ===================== SIGNIFICADO ===================== -->
-    <section class="meaning">
-      <div class="container meaning__inner reveal">
-        <span class="meaning__mark">Ἐφφαθά</span>
-        <blockquote>
-          “Y levantando los ojos al cielo, gimió, y le dijo: <strong>Efata</strong>, es decir: <strong>Sé abierto</strong>.”
-          <cite>Marcos 7:34</cite>
+    <!-- ===================== SIGNIFICADO (las palabras se iluminan) ===================== -->
+    <section class="meaning" id="significado">
+      <div class="container meaning__inner">
+        <p class="meaning__kicker">¿Qué significa Efatá?</p>
+        <blockquote class="meaning__quote" id="wordsQuote">
+          «Y levantando los ojos al cielo, gimió, y le dijo: Efatá, es decir: Sé abierto.»
         </blockquote>
-        <p>
-          Así nació EfataWeb: para abrirle puertas a los negocios de nuestra Isla.
+        <cite>Marcos 7:34</cite>
+        <p class="meaning__text reveal">
+          Así nació Efatá Web: para abrirle puertas a los negocios de nuestra Isla.
           Una buena página web es la puerta por donde entran nuevos clientes, de día y de noche.
         </p>
       </div>
     </section>
 
+    <!-- Franja de palabras que se mueve al bajar -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee">
+        <span>Páginas web</span><i></i><span>Videos para Reels</span><i></i><span>TikTok</span><i></i><span>Mantenimiento mensual</span><i></i><span>Puerto Rico</span><i></i>
+        <span>Páginas web</span><i></i><span>Videos para Reels</span><i></i><span>TikTok</span><i></i><span>Mantenimiento mensual</span><i></i><span>Puerto Rico</span><i></i>
+        <span>Páginas web</span><i></i><span>Videos para Reels</span><i></i><span>TikTok</span><i></i><span>Mantenimiento mensual</span><i></i><span>Puerto Rico</span><i></i>
+      </div>
+    </div>
+
     <!-- ===================== SERVICIOS ===================== -->
     <section class="section" id="servicios">
       <div class="container">
         <header class="section__head reveal">
-          <p class="eyebrow">Servicios</p>
-          <h2>Todo lo que tu negocio necesita para <em>verse profesional</em> en internet</h2>
+          <p class="eyebrow eyebrow--dark">Servicios</p>
+          <h2>Todo lo que tu negocio necesita para <em>verse profesional</em></h2>
         </header>
 
         <div class="cards">
-          <article class="card reveal">
+          <article class="card tilt reveal" style="--d:0s">
             <div class="card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>
             </div>
             <h3>Páginas web</h3>
-            <p>Diseño a la medida de tu negocio, hecha para convertir visitas en clientes.</p>
+            <p>Diseño a la medida de tu negocio, hecho para convertir visitas en clientes.</p>
             <ul class="checks">
-              <li>Diseño elegante y adaptado a celular</li>
+              <li>Se ve perfecta en celular, iPad y computadora</li>
               <li>Español, o bilingüe español / inglés</li>
               <li>Formulario de cotización que llega a tu email</li>
               <li>Galería de fotos, testimonios y botón de WhatsApp</li>
@@ -122,7 +146,7 @@
             </ul>
           </article>
 
-          <article class="card card--featured reveal">
+          <article class="card card--featured tilt reveal" style="--d:.12s">
             <span class="card__badge">Lo nuevo</span>
             <div class="card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10.5 9.5v5l4-2.5z"/></svg>
@@ -137,7 +161,7 @@
             </ul>
           </article>
 
-          <article class="card reveal">
+          <article class="card tilt reveal" style="--d:.24s">
             <div class="card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>
             </div>
@@ -155,39 +179,38 @@
     </section>
 
     <!-- ===================== PORTAFOLIO ===================== -->
-    <section class="section section--dark" id="portafolio">
+    <section class="section section--navy" id="portafolio">
       <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow">Portafolio</p>
           <h2>Trabajo <em>real</em> para negocios reales</h2>
         </header>
 
-        <article class="project reveal">
-          <div class="project__preview">
-            <div class="browser">
+        <article class="project">
+          <div class="project__preview" id="showcase">
+            <div class="browser" id="browser">
               <div class="browser__bar">
                 <span></span><span></span><span></span>
                 <p>lapatronafoodservice.netlify.app</p>
               </div>
-              <div class="browser__screen">
-                <!-- Vista en vivo de la página. Si algún día quieres usar una foto en su lugar,
-                     pon la imagen en la carpeta "img" y cambia este iframe por:
+              <div class="screen" data-w="1440" data-h="945">
+                <div class="screen__fallback"><strong>La Patrona</strong><small>Food Service</small></div>
+                <!-- Vista en vivo de la página. Para usar una foto en su lugar, cambia el iframe por:
                      <img src="img/la-patrona.jpg" alt="Página de La Patrona Food Service"> -->
-                <div class="browser__fallback">
-                  <span>La Patrona</span>
-                  <small>Food Service</small>
-                </div>
-                <iframe
-                  src="https://lapatronafoodservice.netlify.app/"
-                  title="Vista previa de la página de La Patrona Food Service"
-                  loading="lazy"
-                  tabindex="-1"
-                  scrolling="no"></iframe>
+                <iframe src="https://lapatronafoodservice.netlify.app/" title="Vista de La Patrona en computadora" loading="lazy" tabindex="-1" scrolling="no"></iframe>
+              </div>
+            </div>
+
+            <div class="phone" id="phone">
+              <div class="phone__notch"></div>
+              <div class="screen" data-w="390" data-h="844">
+                <div class="screen__fallback"><strong>La Patrona</strong></div>
+                <iframe src="https://lapatronafoodservice.netlify.app/" title="Vista de La Patrona en celular" loading="lazy" tabindex="-1" scrolling="no"></iframe>
               </div>
             </div>
           </div>
 
-          <div class="project__info">
+          <div class="project__info reveal">
             <p class="project__tag">Servicio de comida · Puerto Rico</p>
             <h3>La Patrona Food Service</h3>
             <p>
@@ -212,36 +235,39 @@
       </div>
     </section>
 
-    <!-- ===================== PROCESO ===================== -->
+    <!-- ===================== PROCESO (la línea se dibuja al bajar) ===================== -->
     <section class="section" id="proceso">
       <div class="container">
         <header class="section__head reveal">
-          <p class="eyebrow">Cómo trabajamos</p>
+          <p class="eyebrow eyebrow--dark">Cómo trabajamos</p>
           <h2>De la idea a tu página, <em>en cuatro pasos</em></h2>
         </header>
 
-        <ol class="steps">
-          <li class="reveal">
-            <span class="steps__num">01</span>
-            <h3>Conversamos</h3>
-            <p>Me cuentas de tu negocio, tus clientes y lo que quieres lograr. Sin compromiso.</p>
-          </li>
-          <li class="reveal">
-            <span class="steps__num">02</span>
-            <h3>Diseño</h3>
-            <p>Preparo tu página con tus fotos, colores y textos, y te la enseño antes de publicarla.</p>
-          </li>
-          <li class="reveal">
-            <span class="steps__num">03</span>
-            <h3>Ajustes</h3>
-            <p>Hacemos los cambios que necesites hasta que quede como la imaginaste.</p>
-          </li>
-          <li class="reveal">
-            <span class="steps__num">04</span>
-            <h3>¡Se abre la puerta!</h3>
-            <p>Publicamos tu página y la compartes con tus clientes. Si quieres, me encargo del mantenimiento.</p>
-          </li>
-        </ol>
+        <div class="steps" id="steps">
+          <div class="steps__line" aria-hidden="true"><span id="stepsLine"></span></div>
+          <ol>
+            <li class="step">
+              <span class="step__dot">1</span>
+              <h3>Conversamos</h3>
+              <p>Me cuentas de tu negocio, tus clientes y lo que quieres lograr. Sin compromiso.</p>
+            </li>
+            <li class="step">
+              <span class="step__dot">2</span>
+              <h3>Diseño</h3>
+              <p>Preparo tu página con tus fotos, colores y textos, y te la enseño antes de publicarla.</p>
+            </li>
+            <li class="step">
+              <span class="step__dot">3</span>
+              <h3>Ajustes</h3>
+              <p>Hacemos los cambios que necesites hasta que quede como la imaginaste.</p>
+            </li>
+            <li class="step">
+              <span class="step__dot">4</span>
+              <h3>¡Se abre la puerta!</h3>
+              <p>Publicamos tu página y la compartes con tus clientes. Si quieres, me encargo del mantenimiento.</p>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -249,48 +275,50 @@
     <section class="section section--soft" id="preguntas">
       <div class="container container--narrow">
         <header class="section__head reveal">
-          <p class="eyebrow">Preguntas frecuentes</p>
+          <p class="eyebrow eyebrow--dark">Preguntas frecuentes</p>
           <h2>Lo que más <em>me preguntan</em></h2>
         </header>
 
         <div class="faq">
           <details class="reveal">
             <summary>¿Cuánto cuesta una página web?</summary>
-            <p>Depende de lo que tu negocio necesite: cantidad de secciones, si es bilingüe, formularios, videos, etc. Escríbeme y te preparo una cotización gratis y sin compromiso.</p>
+            <div class="faq__body"><p>Depende de lo que tu negocio necesite: cantidad de secciones, si es bilingüe, formularios, videos, etc. Escríbeme y te preparo una cotización gratis y sin compromiso.</p></div>
           </details>
           <details class="reveal">
             <summary>¿Cuánto tiempo toma?</summary>
-            <p>Depende del tamaño del proyecto y de qué tan rápido tengamos tus fotos y textos. Al cotizar te doy un estimado claro.</p>
+            <div class="faq__body"><p>Depende del tamaño del proyecto y de qué tan rápido tengamos tus fotos y textos. Al cotizar te doy un estimado claro.</p></div>
           </details>
           <details class="reveal">
             <summary>¿Se verá bien en el celular?</summary>
-            <p>Sí. Cada página se diseña para verse perfecta en celular, iPad y computadora. La mayoría de tus clientes te van a visitar desde el celular.</p>
+            <div class="faq__body"><p>Sí. Cada página se diseña para verse perfecta en celular, iPad y computadora. La mayoría de tus clientes te van a visitar desde el celular.</p></div>
           </details>
           <details class="reveal">
             <summary>¿Necesito saber de tecnología?</summary>
-            <p>No. Yo me encargo de todo. Tú solo me envías la información de tu negocio y yo te guío paso a paso.</p>
+            <div class="faq__body"><p>No. Yo me encargo de todo. Tú solo me envías la información de tu negocio y yo te guío paso a paso.</p></div>
           </details>
           <details class="reveal">
             <summary>¿Puedo hacer cambios después?</summary>
-            <p>Claro. Con el plan de mantenimiento mensual actualizo precios, fotos, horarios y ofertas cuando lo necesites.</p>
+            <div class="faq__body"><p>Claro. Con el plan de mantenimiento mensual actualizo precios, fotos, horarios y ofertas cuando lo necesites.</p></div>
           </details>
         </div>
       </div>
     </section>
 
     <!-- ===================== CONTACTO ===================== -->
-    <section class="section section--dark" id="contacto">
+    <section class="section section--navy contact-section" id="contacto">
+      <div class="contact__glow" aria-hidden="true"></div>
       <div class="container contact">
         <div class="contact__info reveal">
           <p class="eyebrow">Contacto</p>
           <h2>¿Listo para <em>abrir la puerta</em>?</h2>
           <p>Escríbeme por WhatsApp o llena el formulario y te contesto lo antes posible con una cotización gratis.</p>
 
-          <a class="contact__line" href="https://wa.me/17872479935?text=Hola%20EfataWeb%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener">
+          <a class="contact__line" href="https://wa.me/17872479935?text=Hola%20Efat%C3%A1%20Web%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener">
             <span class="contact__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 3.2 16.8L2 22l5.3-1.4A11 11 0 0 0 20.5 3.5Zm-8.4 16.9a9 9 0 0 1-4.6-1.3l-.3-.2-3.1.8.8-3-.2-.3a9 9 0 1 1 7.4 4Zm5-6.7c-.3-.1-1.6-.8-1.9-.9s-.4-.1-.6.1-.7.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-3.7-3.2c-.3-.5.3-.5.8-1.6a.5.5 0 0 0 0-.5l-.9-2c-.2-.5-.5-.5-.6-.5h-.5a1 1 0 0 0-.8.4 3.2 3.2 0 0 0-1 2.4 5.6 5.6 0 0 0 1.2 3 12.8 12.8 0 0 0 4.9 4.3c1.8.8 2.5.8 3.4.7a2.9 2.9 0 0 0 1.9-1.3 2.4 2.4 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z" fill="currentColor" stroke="none"/></svg>
             </span>
             <span><small>WhatsApp</small>787-247-9935</span>
+            <b class="contact__arrow" aria-hidden="true">→</b>
           </a>
 
           <a class="contact__line" href="mailto:efatawebpr@gmail.com">
@@ -298,6 +326,7 @@
               <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>
             </span>
             <span><small>Email</small>efatawebpr@gmail.com</span>
+            <b class="contact__arrow" aria-hidden="true">→</b>
           </a>
 
           <p class="contact__area">Servicio en todo Puerto Rico</p>
@@ -341,7 +370,7 @@
             <textarea name="mensaje" rows="4" placeholder="¿A qué se dedica tu negocio y qué te gustaría lograr con tu página?"></textarea>
           </label>
 
-          <button type="submit" class="btn btn--gold btn--block">Enviar solicitud</button>
+          <button type="submit" class="btn btn--gold btn--block magnetic">Enviar solicitud</button>
           <p class="form__note">Te contesto por WhatsApp o email. Tu información es privada.</p>
         </form>
       </div>
@@ -351,21 +380,23 @@
   <!-- ===================== PIE DE PÁGINA ===================== -->
   <footer class="footer">
     <div class="container footer__inner">
-      <a href="#top" class="brand">
-        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M8 36V17a12 12 0 0 1 24 0v19" fill="none" stroke="currentColor" stroke-width="2.4"/>
-          <path d="M20 8v28" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
-          <path d="M4 36h32" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <a href="#inicio" class="brand brand--lg" aria-label="Efatá Web, volver arriba">
+        <svg class="brand__mark" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M30 98V42a30 30 0 0 1 60 0v56Z" fill="#F1AF34"/>
+          <path d="M35 94.5V42a25 25 0 0 1 16-23.3V87.5Z" fill="#13305C"/>
+          <circle cx="45" cy="60" r="2.6" fill="#F1AF34"/>
+          <path d="M21 98.5h78" stroke="#F1AF34" stroke-width="6" stroke-linecap="round"/>
         </svg>
-        <span>Efata<em>Web</em></span>
+        <span>Efatá <em>Web</em></span>
       </a>
-      <p class="footer__tagline">Le abrimos la puerta a tu negocio.</p>
-      <p class="footer__copy">© <span id="year">2026</span> EfataWeb · Hecho con orgullo en Puerto Rico 🇵🇷</p>
+      <p class="footer__tagline">Abrimos las puertas de tu negocio</p>
+      <p class="footer__verse">«Efatá», es decir: Sé abierto. — Marcos 7:34</p>
+      <p class="footer__copy">© <span id="year">2026</span> Efatá Web · Hecho con orgullo en Puerto Rico 🇵🇷</p>
     </div>
   </footer>
 
   <!-- Botón flotante de WhatsApp -->
-  <a class="wa-float" href="https://wa.me/17872479935?text=Hola%20EfataWeb%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
+  <a class="wa-float" href="https://wa.me/17872479935?text=Hola%20Efat%C3%A1%20Web%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 16.8L2 22l5.3-1.4A11 11 0 0 0 20.5 3.5Zm-8.4 16.9a9 9 0 0 1-4.6-1.3l-.3-.2-3.1.8.8-3-.2-.3a9 9 0 1 1 7.4 4Zm5-6.7c-.3-.1-1.6-.8-1.9-.9s-.4-.1-.6.1-.7.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-3.7-3.2c-.3-.5.3-.5.8-1.6a.5.5 0 0 0 0-.5l-.9-2c-.2-.5-.5-.5-.6-.5h-.5a1 1 0 0 0-.8.4 3.2 3.2 0 0 0-1 2.4 5.6 5.6 0 0 0 1.2 3 12.8 12.8 0 0 0 4.9 4.3c1.8.8 2.5.8 3.4.7a2.9 2.9 0 0 0 1.9-1.3 2.4 2.4 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>
   </a>
 
