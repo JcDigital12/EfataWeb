@@ -191,22 +191,25 @@
         <div class="works" id="works">
           <!-- TRABAJO 1: La Patrona -->
           <article class="work">
-            <div class="work__screen">
-              <div class="browser__bar"><span></span><span></span><span></span><p>lapatronafoodservice.netlify.app</p></div>
-              <div class="screen" data-w="1440" data-h="945">
-                <div class="screen__fallback"><strong>La Patrona</strong><small>Food Service</small></div>
-                <!-- Vista en vivo. Para usar una foto: <img src="img/la-patrona.jpg" alt="Página de La Patrona"> -->
-                <iframe src="https://lapatronafoodservice.netlify.app/" title="Vista de la página de La Patrona Food Service" loading="lazy" tabindex="-1" scrolling="no"></iframe>
-              </div>
-            </div>
+            <button type="button" class="work__shot" data-full="img/la-patrona-grande.jpg" data-alt="La página de La Patrona Food Service en computadora, iPad y celular" aria-label="Ver la imagen de La Patrona en grande">
+              <picture>
+                <source srcset="img/la-patrona.webp" type="image/webp" />
+                <img src="img/la-patrona.jpg" width="1200" height="750" loading="lazy"
+                     alt="La página de La Patrona Food Service en computadora, iPad y celular" />
+              </picture>
+              <span class="work__zoom" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5"/></svg>
+                Ver en grande
+              </span>
+            </button>
             <div class="work__body">
-              <p class="work__tag">Servicio de comida · Puerto Rico</p>
+              <p class="work__tag">Catering y eventos · Puerto Rico</p>
               <h3>La Patrona Food Service</h3>
               <ul class="features">
                 <li><strong>Bilingüe</strong> español e inglés</li>
-                <li><strong>Cotizaciones</strong> con email de diseño</li>
-                <li><strong>Galería</strong> con visor de fotos</li>
-                <li><strong>Testimonios</strong> y videos con música</li>
+                <li><strong>Planificador de eventos:</strong> “Diséñalo en 30 segundos”</li>
+                <li><strong>Galería interactiva:</strong> “Toca cada detalle”</li>
+                <li><strong>Cotizaciones</strong> por email y <strong>video</strong> con música</li>
               </ul>
               <a href="https://lapatronafoodservice.netlify.app/" class="btn btn--gold btn--sm" target="_blank" rel="noopener">
                 Visitar la página
@@ -416,6 +419,12 @@
       <p class="footer__copy">© <span id="year">2026</span> Efatá Web · Hecho con orgullo en Puerto Rico 🇵🇷</p>
     </div>
   </footer>
+
+  <!-- Visor de imagen en grande (portafolio) -->
+  <dialog class="lightbox" id="lightbox" aria-label="Imagen en grande">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Cerrar">×</button>
+    <img id="lightboxImg" alt="" />
+  </dialog>
 
   <!-- Botón flotante de WhatsApp -->
   <a class="wa-float" href="https://wa.me/17872479935?text=Hola%20Efat%C3%A1%20Web%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">

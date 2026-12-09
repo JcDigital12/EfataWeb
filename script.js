@@ -232,6 +232,17 @@
     });
   }
 
+  /* ---------- Visor de imagen en grande ---------- */
+  var lb = $('#lightbox'), lbImg = $('#lightboxImg');
+  document.querySelectorAll('.work__shot').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lbImg.src = b.dataset.full; lbImg.alt = b.dataset.alt || '';
+      if (lb.showModal) lb.showModal(); else window.open(b.dataset.full, '_blank');
+    });
+  });
+  $('#lightboxClose').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+
   /* ---------- Preguntas: solo una abierta a la vez ---------- */
   var faqs = document.querySelectorAll('.faq details');
   faqs.forEach(function (d) {
