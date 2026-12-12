@@ -10,9 +10,9 @@
 
 **Tiene que mostrar:**
 1. El gancho: los clientes buscan en el celular.
-2. El problema: sin página web, el negocio no aparece y gana la competencia.
+2. El problema: alguien busca "catering cerca de mí"; sin página web, el negocio no aparece y gana la competencia.
 3. El producto: el cliente escribe por WhatsApp, su página se conecta a WhatsApp, email y Google, y los tres servicios se ponen en marcha.
-4. La prueba: un trabajo real, La Patrona Food Service, con sus funciones señaladas sobre la imagen del proyecto.
+4. La respuesta y la prueba: la misma búsqueda del principio, "catering cerca de mí", ahora muestra a La Patrona Food Service, un trabajo real, y se abre su página con sus funciones señaladas.
 5. La recompensa: un tablero de ejemplo con visitas y cotizaciones llegando.
 6. Logo y llamada a la acción.
 

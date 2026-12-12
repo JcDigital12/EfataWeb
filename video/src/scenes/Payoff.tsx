@@ -6,6 +6,8 @@ import { Stage } from "../components/Stage";
 import { Counter } from "../components/Counter";
 import { DoorLogo } from "../components/DoorLogo";
 import { Eyebrow } from "../components/Eyebrow";
+import { Words } from "../components/Words";
+import { SearchPhone, FIRST_CARD } from "../components/SearchPhone";
 import { COPY, COLORS, TIMING } from "../config";
 import { DISPLAY, SANS, enter, exit, ease, EASE_OUT } from "../theme";
 import { useLayout } from "../layout";
@@ -22,11 +24,30 @@ export const Payoff: React.FC = () => {
     <AbsoluteFill>
       <Background seed="pay" glowX={0.5} glowY={logo ? 0.3 : 0.45} intensity={logo ? 1.3 : 0.8} />
       <Stage>
-        {f < P.dash + 2 && <Work f={f - P.work} v={v} />}
+        {f < P.work + 2 && <Search f={f - P.search} v={v} />}
+        {f >= P.work && f < P.dash + 2 && <Work f={f - P.work} v={v} />}
         {f >= P.dash && f < P.logo + 2 && <Dashboard f={f - P.dash} v={v} />}
         {logo && <EndCard f={f - P.logo} v={v} />}
       </Stage>
     </AbsoluteFill>
+  );
+};
+
+/* ---------- La respuesta: la misma búsqueda, ahora con La Patrona primero ---------- */
+const Search: React.FC<{ f: number; v: boolean }> = ({ f, v }) => {
+  const len = P.work - P.search;
+  const ph = v ? { left: 375, top: 640, s: 1.5 } : { left: 450, top: 180, s: 1 };
+  // centro de la tarjeta de La Patrona en el escenario (la cámara entra ahí después del toque)
+  const cx = ph.left + (FIRST_CARD.x - 165) * ph.s + 165, cy = ph.top + FIRST_CARD.y * ph.s;
+  return (
+    <Camera frame={f} len={len} push={0} keys={[{ f: 0, s: 1 }, { f: 102, s: 1.03 }, { f: 122, s: 1.3, x: cx, y: cy }, { f: len, s: v ? 2.6 : 3.2, x: cx, y: cy }]}>
+      <div style={{ position: "absolute", left: ph.left, top: ph.top, transformOrigin: "50% 0", scale: String(ph.s) } as React.CSSProperties}>
+        <SearchPhone f={f} mode="found" />
+      </div>
+      <div style={{ position: "absolute", left: v ? 0 : 840, right: v ? 0 : undefined, top: v ? 330 : 410, width: v ? undefined : 600 }}>
+        <Words frame={f} words={COPY.foundWords} start={22} out={98} size={v ? 96 : 56} align={v ? "center" : "left"} font={DISPLAY} underline={44} />
+      </div>
+    </Camera>
   );
 };
 
@@ -117,11 +138,11 @@ const Dashboard: React.FC<{ f: number; v: boolean }> = ({ f, v }) => {
   const p = enter(f, 0);
   const out = exit(f, len - 15, 15);
   const kpi = enter(f, 6);
-  const h = enter(f, 100);
-  const b = enter(f, 112);
+  const h = enter(f, 80);
+  const b = enter(f, 92);
   // cámara: empieza cerca del contador y retrocede mientras el tablero se resuelve
   return (
-    <Camera frame={f} len={len} push={0.015} keys={[{ f: 0, s: L.cam.s, x: L.cam.x, y: L.cam.y }, { f: 70, s: L.cam.s, x: L.cam.x, y: L.cam.y }, { f: 140, s: 1 }]}>
+    <Camera frame={f} len={len} push={0.015} keys={[{ f: 0, s: L.cam.s, x: L.cam.x, y: L.cam.y }, { f: 55, s: L.cam.s, x: L.cam.x, y: L.cam.y }, { f: 115, s: 1 }]}>
       <div style={{ position: "absolute", left: L.box.left, top: L.box.top, width: L.box.w, height: L.bars.top + L.bars.h, fontFamily: SANS, opacity: Math.min(1, p * 1.4) * (1 - out),
         transform: `scale(${(0.95 + p * 0.05) * (1 - out * 0.1) * S})`, transformOrigin: "50% 50%", filter: `blur(${out * 8}px)` }}>
         {/* encabezado */}
@@ -161,7 +182,7 @@ const Dashboard: React.FC<{ f: number; v: boolean }> = ({ f, v }) => {
         </div>
         {/* actividad */}
         {COPY.feed.map((it, i) => {
-          const r = enter(f, 104 + i * 6);
+          const r = enter(f, 84 + i * 6);
           return (
             <div key={i} style={{ position: "absolute", left: L.feed.left, top: L.feed.top + i * L.feed.dy, width: L.feed.w, height: L.feed.h, ...card, display: "flex", alignItems: "center", gap: 18 * k, padding: `0 ${24 * k}px`,
               opacity: Math.min(1, r * 1.3), transform: `translateX(${(1 - r) * 60}px)` }}>
@@ -183,7 +204,7 @@ const Dashboard: React.FC<{ f: number; v: boolean }> = ({ f, v }) => {
           <div style={{ fontSize: 22 * k, color: COLORS.muted, fontWeight: 500 }}>Visitas por día</div>
           <div style={{ position: "absolute", left: 40 * k, right: 40 * k, bottom: 52 * k, height: 160, display: "flex", alignItems: "flex-end", gap: 34 * k }}>
             {BARS.map((val, i) => {
-              const g = enter(f, 124 + i * 3);
+              const g = enter(f, 104 + i * 3);
               return <div key={i} style={{ flex: 1, height: `${val * 100 * g}%`, borderRadius: "10px 10px 4px 4px", background: i === 5 ? `linear-gradient(180deg, ${COLORS.gold2}, ${COLORS.gold})` : "#24497A" }} />;
             })}
           </div>

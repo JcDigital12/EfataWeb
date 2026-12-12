@@ -325,11 +325,11 @@ const Services: React.FC<{ f: number; v: boolean }> = ({ f, v }) => {
           {v ? <>Trabajando para<br />tu negocio</> : COPY.working}
         </div>
         {COPY.services.map((s, i) => {
-          const st = T.services + 15 + i * 20;
+          const st = T.services + 12 + i * 14;
           const p = enter(f, st);
-          const prog = ease(f, [st + 16, st + 66], [0, 1]);
-          const done = f >= st + 66;
-          const chk = enter(f, st + 66, { damping: 10 });
+          const prog = ease(f, [st + 14, st + 50], [0, 1]);
+          const done = f >= st + 50;
+          const chk = enter(f, st + 50, { damping: 10 });
           const bob = Math.sin((f - st) / 30 + i) * 4;
           const icon = (
             <div style={{ width: 72 * k, height: 72 * k, borderRadius: 20 * k, background: i === 1 ? COLORS.gold : COLORS.navy, display: "grid", placeItems: "center", border: "1px solid rgba(241,175,52,.4)", flex: "none" }}>

@@ -8,7 +8,7 @@ import { Grain, Sweep } from "./components/Finish";
 import { SCENES, TOTAL, COLORS, TIMING } from "./config";
 
 // Cortes con barrido de luz dorada (cuadros globales): entre escenas y entre las partes de la recompensa.
-const SWEEPS = [TIMING.problem[0], TIMING.demo[0], TIMING.payoff[0], TIMING.payoff[0] + TIMING.payoffParts.dash, TIMING.payoff[0] + TIMING.payoffParts.logo];
+const SWEEPS = [TIMING.problem[0], TIMING.demo[0], TIMING.payoff[0], TIMING.payoff[0] + TIMING.payoffParts.work, TIMING.payoff[0] + TIMING.payoffParts.dash, TIMING.payoff[0] + TIMING.payoffParts.logo];
 
 export const Video: React.FC<{ audio?: boolean }> = ({ audio = true }) => (
   <AbsoluteFill style={{ background: COLORS.deep }}>
