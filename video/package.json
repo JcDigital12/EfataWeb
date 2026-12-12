@@ -1,0 +1,19 @@
+{
+  "name": "efataweb-video-lanzamiento",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Lanzamiento out/efataweb-lanzamiento-16x9.mp4"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "@types/react": "^18.3.32",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.549",
+    "typescript": "^7.0.2"
+  }
+}
