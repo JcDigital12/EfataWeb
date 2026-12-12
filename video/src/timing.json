@@ -1,0 +1,92 @@
+{
+  "_nota": "Cuadros a 60 fps. Lo usan el video (src/config.ts) y la música (scripts/audio.py).",
+  "total": 1800,
+  "hook": [
+    0,
+    150
+  ],
+  "problem": [
+    150,
+    300
+  ],
+  "demo": [
+    300,
+    1095
+  ],
+  "payoff": [
+    1095,
+    1800
+  ],
+  "demoParts": {
+    "ask": 0,
+    "meet": 135,
+    "chat": 225,
+    "connect": 450,
+    "services": 615,
+    "end": 795
+  },
+  "payoffParts": {
+    "work": 0,
+    "dash": 225,
+    "logo": 450,
+    "end": 705
+  },
+  "sfx": {
+    "click": [
+      632,
+      800
+    ],
+    "whoosh": [
+      146,
+      296,
+      431,
+      1091,
+      1316,
+      1541
+    ],
+    "typing": [
+      [
+        310,
+        1.35
+      ],
+      [
+        545,
+        1.0
+      ]
+    ],
+    "pop": [
+      540,
+      638,
+      680,
+      822,
+      826,
+      830,
+      834,
+      930,
+      950,
+      970,
+      1161,
+      1167,
+      1173,
+      1179,
+      1427,
+      1433,
+      1439
+    ],
+    "counter": [
+      1340
+    ],
+    "impact": [
+      1563
+    ],
+    "ding": [
+      996,
+      1016,
+      1036
+    ]
+  },
+  "music": {
+    "beatIn": 300,
+    "logo": 1545
+  }
+}

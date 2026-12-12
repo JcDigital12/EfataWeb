@@ -11,12 +11,13 @@
 **Tiene que mostrar:**
 1. El gancho: los clientes buscan en el celular.
 2. El problema: sin página web, el negocio no aparece y gana la competencia.
-3. El producto: el cliente pide su página por chat, se conecta a WhatsApp, email y Google, y los tres servicios se ponen en marcha.
-4. La recompensa: el tablero del negocio con visitas y cotizaciones llegando.
-5. Logo y llamada a la acción.
+3. El producto: el cliente escribe por WhatsApp, su página se conecta a WhatsApp, email y Google, y los tres servicios se ponen en marcha.
+4. La prueba: un trabajo real, La Patrona Food Service, con sus funciones señaladas sobre la imagen del proyecto.
+5. La recompensa: un tablero de ejemplo con visitas y cotizaciones llegando.
+6. Logo y llamada a la acción.
 
-**Tono:** seguro, limpio y rápido, con lujo sobrio en azul marino y dorado. Nada caricaturesco. Sin voz en off: solo música y clics.
+**Tono:** seguro, limpio y rápido, con lujo sobrio en azul marino y dorado. Nada caricaturesco. Sin voz en off: solo música y efectos de sonido sincronizados.
 
-**Entregables:** video principal de 30 s en 16:9 (1920 × 1080, 60 fps), más recortes 9:16 y 1:1.
+**Entregables:** video principal de 30 s en 16:9 (1920 × 1080, 60 fps), más una versión 9:16 con diseño propio para Reels y TikTok, una 1:1 y la portada del Reel.
 
-**Recursos:** logo y símbolo de la puerta (carpeta `marca`), colores de la marca (#0A2543, #F1AF34, #13305C) y letras Plus Jakarta Sans e Inter. La interfaz se construye en vectores, sin capturas de pantalla.
+**Recursos:** logo y símbolo de la puerta (carpeta `marca`), colores de la marca (#0A2543, #F1AF34, #13305C) y letras Plus Jakarta Sans e Inter. La interfaz se construye en vectores, sin capturas de pantalla; la única imagen es la del trabajo real de La Patrona.

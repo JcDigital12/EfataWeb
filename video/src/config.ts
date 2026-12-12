@@ -21,16 +21,19 @@ export const COLORS = {
   green: "#3DDC84",
 };
 
+import TIMING from "./timing.json";
+export { TIMING };
 // Escenas (cuadros globales). Deben sumar TOTAL.
 export const SCENES = {
-  hook: { from: 0, dur: 150 },
-  problem: { from: 150, dur: 150 },
-  demo: { from: 300, dur: 900 },
-  payoff: { from: 1200, dur: 600 },
+  hook: { from: TIMING.hook[0], dur: TIMING.hook[1] - TIMING.hook[0] },
+  problem: { from: TIMING.problem[0], dur: TIMING.problem[1] - TIMING.problem[0] },
+  demo: { from: TIMING.demo[0], dur: TIMING.demo[1] - TIMING.demo[0] },
+  payoff: { from: TIMING.payoff[0], dur: TIMING.payoff[1] - TIMING.payoff[0] },
 };
 
 export const COPY = {
   hook: ["Tus", "clientes", "te", "buscan", "|", "en", "el", "celular."],
+  hookV: ["Tus", "clientes", "|", "te", "buscan", "|", "en", "el", "celular."],
   search: "panadería cerca de mí",
   results: [
     { name: "Panadería La Esquina", stars: "4.8" },
@@ -40,6 +43,8 @@ export const COPY = {
   you: "Tu negocio",
   noSite: "Sin página web",
   problem: ["Sin", "página", "web,", "|", "no", "te", "encuentran."],
+  questionLines: ["¿Necesitas una página web", "para tu negocio?"],
+  questionLinesV: ["¿Necesitas una", "página web para", "tu negocio?"],
   question: "¿Necesitas una página web para tu negocio?",
   meet: "Conoce",
   brand: "Efatá",
@@ -56,6 +61,13 @@ export const COPY = {
     { title: "Video para Reels", doing: "Editando…", done: "Listo" },
     { title: "Mantenimiento", doing: "Revisando…", done: "Al día" },
   ],
+  work: {
+    eyebrow: "Trabajo real",
+    name: "La Patrona Food Service",
+    kind: "Catering y eventos · Puerto Rico",
+    chips: ["Bilingüe", "Planificador de eventos", "Galería interactiva", "Cotizaciones por email"],
+  },
+  example: "Ejemplo",
   dashTitle: "Tu negocio",
   dashSub: "Esta semana",
   counterLabel: "Visitas a tu página",
@@ -69,7 +81,8 @@ export const COPY = {
   tagline: "Abrimos las puertas de tu negocio",
   cta: "Cotiza gratis · efataweb.com",
   whatsapp: "WhatsApp 787-247-9936",
+  cover: ["Páginas web", "para tu negocio"],
+  coverSub: "Puerto Rico",
 };
 
-// Clics (cuadros globales) para los sonidos
-export const CLICKS = [662, 830];
+
