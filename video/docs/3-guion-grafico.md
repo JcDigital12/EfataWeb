@@ -29,7 +29,7 @@
 
 **Escena 4 · Tu negocio abierto (recompensa y logo)**: 0:20 a 0:30, cuadros 1200 a 1800
 - 1200 a 1500: tablero "Tu negocio · Esta semana". El contador "Visitas a tu página" sube de 0 a 199 en 1 s, con curva suave. Hay una gráfica que se dibuja y entran filas de cotizaciones y mensajes. Cámara: empieza cerca del contador (135 %) y retrocede suave mientras el tablero se resuelve. Se mantiene más de 1,5 s.
-- 1500 a 1800: el tablero se aleja. La puerta se arma y se abre con luz. Aparecen "Efatá Web", "Abrimos las puertas de tu negocio", el botón "Cotiza gratis · efataweb.com" y "WhatsApp 787-247-9935". Deriva lenta hasta el final.
+- 1500 a 1800: el tablero se aleja. La puerta se arma y se abre con luz. Aparecen "Efatá Web", "Abrimos las puertas de tu negocio", el botón "Cotiza gratis · efataweb.com" y "WhatsApp 787-247-9936". Deriva lenta hasta el final.
 - Cámara: empuje suave.
 
 Sonido: música de fondo (sin voz) con clics ligeros en Enviar (cuadro 662) y en el interruptor (cuadro 830).

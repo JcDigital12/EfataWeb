@@ -68,7 +68,7 @@ export const COPY = {
   open247: "Abierta 24/7",
   tagline: "Abrimos las puertas de tu negocio",
   cta: "Cotiza gratis · efataweb.com",
-  whatsapp: "WhatsApp 787-247-9935",
+  whatsapp: "WhatsApp 787-247-9936",
 };
 
 // Clics (cuadros globales) para los sonidos
