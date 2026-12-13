@@ -17,17 +17,15 @@ Por eso Netlify la puede publicar **gratis**.
 ## Cambiar un texto
 Abre `index.html`, busca el texto (Ctrl+F o Cmd+F), cámbialo y guarda. Nada más.
 
-## Publicar en Netlify (gratis)
-1. Entra a https://app.netlify.com y crea una cuenta con tu GitHub.
-2. **Add new site → Import an existing project → GitHub** y escoge el repositorio `EfataWeb`.
-3. No llenes nada en "Build command". Presiona **Deploy**.
-4. En un minuto tendrás una dirección como `algo.netlify.app`.
-   Cada vez que se guarde un cambio en GitHub, Netlify la actualiza sola.
+## Publicar en Netlify (gratis) · ✅ ya está publicada
+- Proyecto en Netlify: **efataweb** → https://efataweb.netlify.app
+- Está conectada a GitHub: **cada vez que se guarda un cambio en GitHub, Netlify la publica sola** en un minuto. No hay que tocar "Trigger deploy".
 
-## Recibir el formulario en tu email
-1. En Netlify: tu sitio → **Forms** → activa "Form detection".
-2. Vuelve a publicar (Deploys → Trigger deploy).
-3. En **Forms → Form notifications → Add notification → Email** pon `efatawebpr@gmail.com`.
+## Recibir el formulario en tu email · ✅ ya está activado
+- "Form detection" está encendido y el formulario se llama `cotizacion`.
+- Los mensajes llegan a `efatawebpr@gmail.com` (aviso confirmado).
+- También se ven en Netlify: https://app.netlify.com/projects/efataweb/forms
+- Si un mensaje cae en Spam, márcalo como "No es spam" para que los próximos lleguen bien.
 
 ## Conectar efataweb.com
 1. Compra el dominio (Namecheap, Porkbun, GoDaddy… unos $10–15 al año; Netlify también lo vende).
