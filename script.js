@@ -70,7 +70,7 @@
   }
 
   /* ---------- La puerta ---------- */
-  var hero = $('#inicio'), door = $('#door'), leaf = $('#doorLeaf'), doorWrap = $('#doorWrap');
+  var hero = $('#inicio'), stage = $('.hero__stage'), door = $('#door'), doorFloor = $('#doorFloor'), leaf = $('#doorLeaf'), doorWrap = $('#doorWrap');
   var heroText = $('#heroText'), flash = $('#heroFlash'), hint = $('#heroHint');
   var arches = document.querySelectorAll('.hero__arch');
   var START_ANGLE = 34;            // qué tan abierta empieza la puerta
@@ -80,114 +80,163 @@
   if (!reduce) {
     leaf.classList.add('is-intro');
     setTimeout(function () { leafAngle = START_ANGLE; leaf.style.transform = 'rotateY(' + START_ANGLE + 'deg)'; }, 700);
-    setTimeout(function () { leaf.classList.remove('is-intro'); }, 2600);
+    setTimeout(function () { leaf.classList.remove('is-intro'); onScroll(); }, 2600);
   }
 
-  function updateHero(vw, vh) {
-    var rect = hero.getBoundingClientRect();
-    var total = hero.offsetHeight - vh;
-    var p = total > 0 ? clamp(-rect.top / total) : 0;
+  /* ---------- Medidas guardadas (para no medir la página en cada movimiento: así fluye en el celular) ---------- */
+  var progress = $('#progress'), marquee = $('#marquee');
+  var works = document.querySelectorAll('.work'), steps = document.querySelectorAll('.step'), stepsBox = $('#steps'), stepsLine = $('#stepsLine');
+  var M = {};
+  // Posición en la página sin contar transformaciones (las tarjetas giran, pero su lugar no cambia)
+  function docTop(el) { var t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; }
+  function measure() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    M.vw = vw; M.vh = vh;
+    M.docH = document.documentElement.scrollHeight - vh;
+    M.heroH = hero.offsetHeight;
+    // la puerta: dónde está dentro del escenario fijo (el escenario no se mueve mientras dura la portada)
+    var st = stage.getBoundingClientRect(), wr = doorWrap.getBoundingClientRect();
+    M.dw = door.offsetWidth; M.dh = door.offsetHeight;
+    M.ox = wr.left + (wr.width - M.dw) / 2 + M.dw * 0.62;
+    M.oy = wr.top - st.top + M.dh * 0.46;
+    // escala suficiente para que la luz de la puerta llene la pantalla (con tope, para no pesar)
+    M.zoom = Math.min(7, Math.max(vw / (M.dw * 0.7), vh / (M.dw * 1.15)) * 1.15);
+    M.qTop = quote ? docTop(quote) : 0;
+    M.mTop = docTop(marquee); M.mH = marquee.offsetHeight; M.third = marquee.scrollWidth / 3;
+    M.works = Array.prototype.map.call(works, function (w) { return docTop(w); });
+    M.worksH = works.length ? works[0].offsetHeight : 0;
+    M.sTop = docTop(stepsBox); M.sH = stepsBox.offsetHeight;
+    M.steps = Array.prototype.map.call(steps, function (x) { return docTop(x); });
+  }
+
+  // Solo escribe un estilo si cambió (menos trabajo para el navegador)
+  var cache = new Map();
+  function set(el, prop, val) {
+    var k = cache.get(el); if (!k) { k = {}; cache.set(el, k); }
+    if (k[prop] === val) return; k[prop] = val;
+    if (prop.charAt(0) === '-') el.style.setProperty(prop, val); else el.style[prop] = val;
+  }
+
+  function updateHero(y) {
+    var vw = M.vw, vh = M.vh;
+    var total = M.heroH - vh;
+    var p = total > 0 ? clamp(y / total) : 0;
+    hero.classList.toggle('is-past', p >= 1);
 
     // 1) La puerta se abre del todo
-    var open = clamp(p / 0.4);
+    var open = clamp(p / 0.35);
     var eased = 1 - Math.pow(1 - open, 2);
     var angle = leafAngle + eased * (88 - leafAngle);
-    leaf.style.transform = 'rotateY(' + angle.toFixed(2) + 'deg)';
-    door.style.setProperty('--glow', (0.5 + eased * 0.5).toFixed(3));
-    door.style.setProperty('--floor', (0.6 + eased * 0.6).toFixed(3));
+    set(leaf, 'transform', 'rotateY(' + angle.toFixed(1) + 'deg)');
+    set(door, '--glow', (0.5 + eased * 0.5).toFixed(2));
+    set(doorFloor, 'transform', 'scaleY(' + (0.6 + eased * 0.6).toFixed(2) + ')');
 
     // 2) El texto se va
-    var t = clamp((p - 0.22) / 0.25);
-    heroText.style.opacity = 1 - t;
-    heroText.style.transform = 'translateY(' + (-50 * t) + 'px)';
-    hint.style.opacity = 1 - clamp(p / 0.06);
+    var t = clamp((p - 0.18) / 0.22);
+    set(heroText, 'opacity', (1 - t).toFixed(3));
+    set(heroText, 'transform', 'translateY(' + (-50 * t).toFixed(1) + 'px)');
+    set(hint, 'opacity', (1 - clamp(p / 0.06)).toFixed(3));
 
-    // 3) Entras por la puerta (zoom hacia la luz)
-    var z = clamp((p - 0.38) / 0.5);
-    var dw = door.offsetWidth, dh = door.offsetHeight;
-    var wr = doorWrap.getBoundingClientRect();
-    var ox = wr.left + (wr.width - dw) / 2 + dw * 0.62;
-    var oy = wr.top + dh * 0.46;
-    var maxScale = Math.max(vw, vh) / dw * 4;
-    var s = 1 + Math.pow(z, 3) * maxScale;
+    // 3) Entras por la puerta (acercamiento hacia la luz, con tope)
+    var z = clamp((p - 0.32) / 0.42);
+    var s = 1 + Math.pow(z, 2.4) * (M.zoom - 1);
     var move = 1 - Math.pow(1 - z, 2);
-    door.style.transform = z > 0
-      ? 'translate(' + ((vw / 2 - ox) * move).toFixed(1) + 'px,' + ((vh / 2 - oy) * move).toFixed(1) + 'px) scale(' + s.toFixed(3) + ')'
-      : '';
+    set(door, 'transform', z > 0
+      ? 'translate3d(' + ((vw / 2 - M.ox) * move).toFixed(1) + 'px,' + ((vh / 2 - M.oy) * move).toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')'
+      : '');
+    // detrás del destello, la puerta se esconde para no dibujarla en grande
+    set(door, 'visibility', p > 0.8 ? 'hidden' : 'visible');
 
-    // 4) Destello dorado que te lleva a la próxima sección
-    flash.style.opacity = clamp((p - 0.74) / 0.2);
+    // 4) Destello dorado: sube al cruzar la puerta y se apaga al llegar a la próxima sección
+    var fl = clamp((p - 0.6) / 0.16) * (1 - clamp((p - 0.84) / 0.14));
+    set(flash, 'opacity', fl.toFixed(3));
 
-    arches.forEach(function (a, i) { a.style.transform = 'translateY(' + (-p * 120) + 'px) scale(' + (1 + p * 0.15) + ')'; });
+    if (arches.length && vw > 760) {
+      var at = 'translate3d(0,' + (-p * 120).toFixed(1) + 'px,0) scale(' + (1 + p * 0.15).toFixed(3) + ')';
+      arches.forEach(function (a) { set(a, 'transform', at); });
+    }
   }
 
   /* ---------- Otros efectos al bajar ---------- */
-  var progress = $('#progress'), marquee = $('#marquee');
-  var works = document.querySelectorAll('.work'), steps = document.querySelectorAll('.step'), stepsBox = $('#steps'), stepsLine = $('#stepsLine');
-  var lastY = window.scrollY;
+  var lastY = window.scrollY, lastOn = -1;
+  var inView = function (top, h, y, vh) { return top + h > y - 50 && top < y + vh + 50; };
 
   function update() {
-    var vw = window.innerWidth, vh = window.innerHeight, y = window.scrollY;
-    var docH = document.documentElement.scrollHeight - vh;
+    var vh = M.vh, vw = M.vw, y = window.scrollY;
 
     // Barra de progreso
-    progress.style.transform = 'scaleX(' + (docH > 0 ? y / docH : 0) + ')';
+    set(progress, 'transform', 'scaleX(' + (M.docH > 0 ? Math.min(1, y / M.docH) : 0).toFixed(4) + ')');
 
     // Menú: fondo al bajar; se esconde al bajar y aparece al subir
     nav.classList.toggle('is-scrolled', y > 30);
-    var pastHero = y > hero.offsetHeight - vh * 0.5;
+    var pastHero = y > M.heroH - vh * 0.5;
     if (!menu.classList.contains('is-open')) nav.classList.toggle('is-hidden', pastHero && y > lastY + 4);
     if (y < lastY - 4 || !pastHero) nav.classList.remove('is-hidden');
     lastY = y;
 
     if (reduce) return;
 
-    updateHero(vw, vh);
+    // La puerta solo trabaja mientras estás en la portada
+    if (y < M.heroH) updateHero(y);
+    else if (!hero.classList.contains('is-past')) updateHero(M.heroH);
 
-    // Versículo: palabras que se encienden
-    if (words.length) {
-      var qr = quote.getBoundingClientRect();
-      var f = clamp((vh * 0.85 - qr.top) / (vh * 0.55));
+    // Versículo: palabras que se encienden (solo cambia cuando hace falta)
+    if (words.length && inView(M.qTop, 400, y, vh)) {
+      var top = M.qTop - y;
+      var f = clamp((vh * 0.85 - top) / (vh * 0.5));
+      if (y >= M.docH - 4) f = 1; // al final de la página, todas encendidas
       var on = Math.round(f * words.length);
-      for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < on);
+      if (on !== lastOn) {
+        for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < on);
+        lastOn = on;
+      }
     }
 
     // Franja de palabras que se desliza
-    var mr = marquee.getBoundingClientRect();
-    if (mr.bottom > -50 && mr.top < vh + 50) {
-      var third = marquee.scrollWidth / 3;
-      var x = ((mr.top * 0.6) % third) - third;
-      marquee.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+    if (inView(M.mTop, M.mH, y, vh)) {
+      var x = (((M.mTop - y) * 0.6) % M.third) - M.third;
+      set(marquee, 'transform', 'translate3d(' + x.toFixed(1) + 'px,0,0)');
     }
 
     // Portafolio: las tarjetas se enderezan en 3D, una detrás de otra
     works.forEach(function (w, i) {
-      var r = w.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) return;
+      var top = M.works[i] - y;
+      if (top + M.worksH < 0 || top > vh) return;
       var stagger = vw > 760 ? i * 0.12 : 0;
-      var q = clamp((vh - r.top) / (vh * 0.6) - stagger);
+      var q = clamp((vh - top) / (vh * 0.6) - stagger);
       var e = 1 - Math.pow(1 - q, 3);
-      w.style.transform = 'rotateX(' + ((1 - e) * 30).toFixed(2) + 'deg) translateY(' + ((1 - e) * 60).toFixed(1) + 'px) scale(' + (0.9 + e * 0.1).toFixed(3) + ')';
-      w.style.opacity = (0.2 + e * 0.8).toFixed(3);
+      set(w, 'transform', 'rotateX(' + ((1 - e) * 30).toFixed(1) + 'deg) translate3d(0,' + ((1 - e) * 60).toFixed(1) + 'px,0) scale(' + (0.9 + e * 0.1).toFixed(3) + ')');
+      set(w, 'opacity', (0.2 + e * 0.8).toFixed(2));
     });
 
     // Proceso: la línea se dibuja y se encienden los pasos
-    var br = stepsBox.getBoundingClientRect();
-    var lp = clamp((vh * 0.8 - br.top) / (br.height + vh * 0.25));
-    stepsLine.style.transform = 'scaleX(' + lp + ')';
-    steps.forEach(function (st, i) {
-      var r = st.getBoundingClientRect();
+    if (inView(M.sTop, M.sH, y, vh)) {
+      var lp = clamp((vh * 0.8 - (M.sTop - y)) / (M.sH + vh * 0.25));
+      set(stepsLine, 'transform', 'scaleX(' + lp.toFixed(3) + ')');
       var desktop = vw > 1024;
-      st.classList.toggle('is-on', desktop ? lp >= (i + 0.15) / steps.length : r.top < vh * 0.72);
-    });
+      steps.forEach(function (st, i) {
+        st.classList.toggle('is-on', desktop ? lp >= (i + 0.15) / steps.length : M.steps[i] - y < vh * 0.72);
+      });
+    }
   }
 
   var ticking = false;
   function onScroll() {
     if (!ticking) { ticking = true; requestAnimationFrame(function () { update(); ticking = false; }); }
   }
+  // Volver a medir cuando cambia el tamaño de la página (giro del celular, fotos que terminan de cargar…)
+  var mTimer = null;
+  function remeasure() { clearTimeout(mTimer); mTimer = setTimeout(function () { measure(); fitScreens(); onScroll(); }, 120); }
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', function () { fitScreens(); onScroll(); });
+  window.addEventListener('resize', function () {
+    // En el celular la barra del navegador cambia la altura al bajar: eso no mueve nada, solo actualiza la altura.
+    if (Math.abs(window.innerWidth - M.vw) > 2 || Math.abs(window.innerHeight - M.vh) > 140) remeasure();
+    else { M.vh = window.innerHeight; M.docH = document.documentElement.scrollHeight - M.vh; onScroll(); }
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(document.body);
+  window.addEventListener('load', remeasure);
+  setTimeout(remeasure, 1600); // después de la entrada animada de la puerta
+  measure();
   fitScreens();
   update();
 
@@ -200,10 +249,15 @@
   /* ---------- Efectos con el ratón (solo computadora) ---------- */
   if (finePointer && !reduce) {
     // Luz que sigue el ratón en la portada
-    var stage = $('.hero__stage');
+    var mx = 0, my = 0, mPending = false;
     stage.addEventListener('mousemove', function (e) {
-      stage.style.setProperty('--mx', e.clientX + 'px');
-      stage.style.setProperty('--my', e.clientY + 'px');
+      mx = e.clientX; my = e.clientY;
+      if (mPending) return; mPending = true;
+      requestAnimationFrame(function () {
+        stage.style.setProperty('--mx', mx + 'px');
+        stage.style.setProperty('--my', my + 'px');
+        mPending = false;
+      });
     });
 
     // Tarjetas que se inclinan

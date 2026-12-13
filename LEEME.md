@@ -34,8 +34,9 @@ Abre `index.html`, busca el texto (Ctrl+F o Cmd+F), cámbialo y guarda. Nada má
 
 ## Las animaciones
 Todo lo que se mueve está en `script.js` y funciona solo:
-- **La puerta:** se entreabre al cargar; al bajar se abre del todo y entras por la luz dorada.
-- **El versículo:** las palabras se iluminan una por una al bajar.
+- **La puerta:** se entreabre al cargar; al bajar se abre del todo, entras por la luz dorada y llegas a los servicios.
+- **El versículo (al final de la página, antes del pie):** las palabras se iluminan una por una al bajar.
+- **Fluidez en el celular:** el código guarda las medidas de la página y solo mueve lo que se ve en pantalla; la puerta tiene un tope de tamaño al acercarse y los rayos de luz quedan quietos en el celular.
 - **La franja de palabras** se desliza al bajar.
 - **Portafolio:** la pantalla se endereza y el celular sube.
 - **Proceso:** la línea dorada se dibuja y prende cada paso.
