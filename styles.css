@@ -211,10 +211,15 @@ p { margin: 0 0 1em; }
 .meaning__text { max-width: 36rem; margin-inline: auto; font-size: 1.08rem; color: #2B3B52; }
 
 /* ---------- Franja que se mueve ---------- */
-.marquee { background: var(--navy); color: #fff; padding: 1.4rem 0; overflow: hidden; border-block: 1px solid var(--line-navy); }
-.marquee__track { display: flex; align-items: center; gap: 2.2rem; white-space: nowrap; will-change: transform; width: max-content; }
+.marquee { background: var(--navy); color: #fff; padding: 1.4rem 0; overflow: hidden; border-block: 1px solid var(--line-navy); contain: paint; }
+.marquee__track { display: flex; align-items: center; gap: 2.2rem; padding-right: 2.2rem; white-space: nowrap; will-change: transform; width: max-content;
+  animation: marquee 28s linear infinite; }
+/* Se desliza sola y constante: la mueve la tarjeta gráfica del teléfono, no el código */
+@keyframes marquee { to { transform: translate3d(-33.3333%, 0, 0); } }
+.marquee:not(.is-on) .marquee__track { animation-play-state: paused; }
 .marquee span { font: 800 clamp(1.4rem, 3vw, 2.3rem) var(--display); letter-spacing: -.01em; }
-.marquee span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1.5px var(--gold); }
+/* 2.ª y 4.ª palabra de cada grupo en dorado: los 3 grupos son iguales y el ciclo no salta */
+.marquee span:nth-of-type(5n+2), .marquee span:nth-of-type(5n+4) { color: var(--gold); }
 .marquee i { width: 14px; height: 20px; border-radius: 8px 8px 0 0; background: var(--gold); flex: none; }
 
 /* ---------- Secciones ---------- */

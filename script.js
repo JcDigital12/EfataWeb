@@ -102,7 +102,6 @@
     // escala suficiente para que la luz de la puerta llene la pantalla (con tope, para no pesar)
     M.zoom = Math.min(7, Math.max(vw / (M.dw * 0.7), vh / (M.dw * 1.15)) * 1.15);
     M.qTop = quote ? docTop(quote) : 0;
-    M.mTop = docTop(marquee); M.mH = marquee.offsetHeight; M.third = marquee.scrollWidth / 3;
     M.works = Array.prototype.map.call(works, function (w) { return docTop(w); });
     M.worksH = works.length ? works[0].offsetHeight : 0;
     M.sTop = docTop(stepsBox); M.sH = stepsBox.offsetHeight;
@@ -157,6 +156,12 @@
     }
   }
 
+  // La franja de palabras solo se anima mientras está en pantalla
+  var marqueeBox = marquee.parentNode;
+  if ('IntersectionObserver' in window && !reduce) {
+    new IntersectionObserver(function (en) { marqueeBox.classList.toggle('is-on', en[0].isIntersecting); }).observe(marqueeBox);
+  } else if (!reduce) { marqueeBox.classList.add('is-on'); }
+
   /* ---------- Otros efectos al bajar ---------- */
   var lastY = window.scrollY, lastOn = -1;
   var inView = function (top, h, y, vh) { return top + h > y - 50 && top < y + vh + 50; };
@@ -190,12 +195,6 @@
         for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < on);
         lastOn = on;
       }
-    }
-
-    // Franja de palabras que se desliza
-    if (inView(M.mTop, M.mH, y, vh)) {
-      var x = (((M.mTop - y) * 0.6) % M.third) - M.third;
-      set(marquee, 'transform', 'translate3d(' + x.toFixed(1) + 'px,0,0)');
     }
 
     // Portafolio: las tarjetas se enderezan en 3D, una detrás de otra
